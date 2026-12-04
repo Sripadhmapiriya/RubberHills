@@ -10,6 +10,7 @@ import {
   ImageOff,
 } from 'lucide-react';
 import { cms } from '../../content/cmsApi';
+import { confirmDialog } from './ConfirmDialog';
 
 /* ------------------------------------------------------------------ */
 /* Layout pieces                                                       */
@@ -302,8 +303,15 @@ export function ListEditor({
                 <button
                   type="button"
                   className="adm-icon-btn adm-danger"
-                  onClick={() => {
-                    if (window.confirm(`Remove "${itemTitle(item, i)}"? You can still discard this before saving.`)) remove(i);
+                  onClick={async () => {
+                    const ok = await confirmDialog({
+                      title: `Remove "${itemTitle(item, i)}"?`,
+                      message: 'You can still discard this change before saving.',
+                      confirmLabel: 'Remove',
+                      cancelLabel: 'Cancel',
+                      tone: 'danger',
+                    });
+                    if (ok) remove(i);
                   }}
                   disabled={items.length <= minItems}
                   title={items.length <= minItems ? `At least ${minItems} needed` : 'Remove'}

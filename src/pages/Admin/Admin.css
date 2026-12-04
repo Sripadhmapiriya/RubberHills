@@ -1168,6 +1168,108 @@
   from { transform: translateY(-8px); opacity: 0; }
 }
 
+/* Confirmation Modal */
+.adm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(6, 40, 20, 0.45);
+  backdrop-filter: blur(4px);
+  animation: adm-fade-in 0.18s ease !important;
+}
+.adm-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #fff;
+  border-radius: 26px;
+  border: 1.5px solid var(--adm-border);
+  box-shadow: 0 24px 60px rgba(6, 75, 37, 0.24);
+  padding: 24px;
+  animation: adm-modal-pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+.adm-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--adm-muted);
+  transition: background 0.16s, color 0.16s;
+}
+.adm-modal-close:hover {
+  background: var(--adm-mint);
+  color: var(--adm-green);
+}
+.adm-modal-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-right: 22px;
+}
+.adm-modal-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.adm-modal-icon.is-danger {
+  background: #fdf0f0;
+  color: var(--adm-red);
+}
+.adm-modal-icon.is-warning {
+  background: #fff7d1;
+  color: #a87400;
+}
+.adm-modal-copy {
+  min-width: 0;
+}
+.adm-modal-title {
+  margin: 0 0 6px;
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--adm-green);
+  line-height: 1.25;
+}
+.adm-modal-desc {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--adm-muted);
+  line-height: 1.5;
+}
+.adm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+.adm-btn-danger {
+  background: var(--adm-red);
+  color: #fff;
+}
+.adm-btn-danger:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+@keyframes adm-fade-in {
+  from { opacity: 0; }
+}
+@keyframes adm-modal-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(6px); }
+}
+
 /* ------------------------------------------------------------------ */
 /* Responsive                                                          */
 /* ------------------------------------------------------------------ */

@@ -36,6 +36,7 @@ import { cms, getToken, setToken } from '../../content/cmsApi';
 import { useReplaceSavedContent, useSiteImage, useModules } from '../../content/SiteContentContext';
 import { BlogSection, CareersSection, ApplicationsSection } from './sectionsExtra';
 import DevMode, { useDevShortcut } from './DevMode';
+import { ConfirmDialogHost, confirmDialog } from './ConfirmDialog';
 import {
   GeneralSection,
   BrochureSection,
@@ -100,20 +101,6 @@ const SECTIONS = [
   { id: 'applications', label: 'Applications', icon: Inbox, group: 'Pages', module: 'careers.applications' },
   { id: 'account', label: 'Password', icon: KeyRound, group: 'Account', module: 'account' },
 ];
-
-const SECTION_LINKS = {
-  general: '/contact',
-  brochure: '/',
-  images: '/',
-  home: '/',
-  about: '/about',
-  campus: '/campus',
-  classes: '/classes',
-  learning: '/learning',
-  timetable: '/time-table',
-  blog: '/blog',
-  careers: '/careers',
-};
 
 /* ------------------------------------------------------------------ */
 /* Toasts                                                              */
@@ -600,7 +587,14 @@ function Dashboard({ username, onLogout, notify, toastView }) {
   };
 
   const discard = async () => {
-    if (!window.confirm('Discard all unsaved changes?')) return;
+    const ok = await confirmDialog({
+      title: 'Discard unsaved changes?',
+      message: 'All edits since your last save will be lost.',
+      confirmLabel: 'Discard changes',
+      cancelLabel: 'Keep editing',
+      tone: 'danger',
+    });
+    if (!ok) return;
     const keep = collectUploads(saved);
     const orphaned = [...sessionUploads.current].filter((u) => !keep.has(u));
     sessionUploads.current = new Set();
@@ -609,8 +603,17 @@ function Dashboard({ username, onLogout, notify, toastView }) {
     notify('success', 'Changes discarded.');
   };
 
-  const handleLogout = () => {
-    if (dirty && !window.confirm('You have unsaved changes. Sign out anyway?')) return;
+  const handleLogout = async () => {
+    if (dirty) {
+      const ok = await confirmDialog({
+        title: 'Sign out with unsaved changes?',
+        message: 'You have unsaved changes. If you sign out now, those changes will be lost.',
+        confirmLabel: 'Sign out',
+        cancelLabel: 'Stay signed in',
+        tone: 'warning',
+      });
+      if (!ok) return;
+    }
     onLogout();
   };
 
@@ -666,11 +669,6 @@ function Dashboard({ username, onLogout, notify, toastView }) {
             <h1>{current.label}</h1>
           </div>
           <div className="adm-topbar-right">
-            {SECTION_LINKS[section] && (
-              <a className="adm-btn adm-btn-ghost adm-hide-sm" href={SECTION_LINKS[section]} target="_blank" rel="noopener noreferrer">
-                Preview page <ExternalLink size={14} />
-              </a>
-            )}
             <span className="adm-user">
               <span className="adm-user-dot">{username.slice(0, 1).toUpperCase()}</span>
               <span className="adm-hide-sm">{username}</span>
@@ -721,6 +719,7 @@ function Dashboard({ username, onLogout, notify, toastView }) {
         </div>
       </div>
       {toastView}
+      <ConfirmDialogHost />
     </div>
   );
 }

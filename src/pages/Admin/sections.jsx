@@ -4,6 +4,7 @@ import { SectionCard, FieldGrid, TextField, TextArea, SelectField, ImageField, L
 import { DEFAULT_CONTENT, IMAGE_SLOTS } from '../../content/defaultContent';
 import { cms, setToken } from '../../content/cmsApi';
 import { useModules } from '../../content/SiteContentContext';
+import { confirmDialog } from './ConfirmDialog';
 
 /* Small helper: produce an updater for one nested object */
 const field = (obj, set) => (key) => (value) => set({ ...obj, [key]: value });
@@ -166,8 +167,15 @@ export function BrochureSection({ draft, update, notify, onUploaded }) {
               type="button"
               className="adm-btn adm-btn-ghost adm-danger"
               disabled={busy}
-              onClick={() => {
-                if (window.confirm('Remove the brochure? The Brochure button will be hidden on the website after you save.')) {
+              onClick={async () => {
+                const ok = await confirmDialog({
+                  title: 'Remove the brochure?',
+                  message: 'The Brochure button will be hidden on the website after you save.',
+                  confirmLabel: 'Remove brochure',
+                  cancelLabel: 'Cancel',
+                  tone: 'danger',
+                });
+                if (ok) {
                   update('brochure', { ...b, url: '', fileName: '' });
                 }
               }}

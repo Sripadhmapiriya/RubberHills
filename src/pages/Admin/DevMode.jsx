@@ -25,18 +25,15 @@ import {
   Images,
   Wrench,
   LayoutGrid,
-  ServerCog,
-  LogOut,
   ArrowLeft,
-  ExternalLink,
   AlertCircle,
   CornerDownRight,
-  Timer,
   Code2,
 } from 'lucide-react';
 import { devApi, getDevToken, setDevToken } from '../../content/cmsApi';
 import { MODULES, MODULE_MAP, TOP_MODULES, childrenOf, normaliseSettings, isOn } from '../../content/modules';
 import { useReplaceSettings } from '../../content/SiteContentContext';
+import { confirmDialog } from './ConfirmDialog';
 import './DevMode.css';
 
 /*
@@ -252,8 +249,7 @@ const settingsForSave = (settings) => ({
   maintenance: settings.maintenance,
 });
 
-function Console({ initial, info, onExit, onLock, onSaved }) {
-  const [tab, setTab] = useState('modules');
+function Console({ initial, onExit, onLock, onSaved }) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial);
   const [query, setQuery] = useState('');
@@ -319,27 +315,47 @@ function Console({ initial, info, onExit, onLock, onSaved }) {
             <Code2 size={15} /> Developer Mode
           </span>
           <nav className="dvc-tabs" aria-label="Developer sections">
-            <button type="button" className={tab === 'modules' ? 'active' : ''} onClick={() => setTab('modules')}>
+            <button type="button" className="active">
               <LayoutGrid size={16} /> Module Management
-            </button>
-            <button type="button" className={tab === 'system' ? 'active' : ''} onClick={() => setTab('system')}>
-              <ServerCog size={16} /> System &amp; Security
             </button>
           </nav>
         </div>
         <div className="dvc-topbar-right">
-          <button type="button" className="dvc-btn dvc-btn-ghost" onClick={() => (!dirty || window.confirm('Leave without saving your changes?')) && onExit()}>
+          <button
+            type="button"
+            className="dvc-btn dvc-btn-ghost"
+            onClick={async () => {
+              if (!dirty || (await confirmDialog({
+                title: 'Leave without saving?',
+                message: 'Your unsaved module changes will be lost.',
+                confirmLabel: 'Leave',
+                cancelLabel: 'Stay',
+                tone: 'warning',
+              }))) onExit();
+            }}
+          >
             <ArrowLeft size={16} /> Back to admin
           </button>
-          <button type="button" className="dvc-btn dvc-btn-ghost" onClick={() => (!dirty || window.confirm('Lock without saving your changes?')) && onLock()}>
+          <button
+            type="button"
+            className="dvc-btn dvc-btn-ghost"
+            onClick={async () => {
+              if (!dirty || (await confirmDialog({
+                title: 'Lock without saving?',
+                message: 'Your unsaved module changes will be lost.',
+                confirmLabel: 'Lock now',
+                cancelLabel: 'Cancel',
+                tone: 'warning',
+              }))) onLock();
+            }}
+          >
             <Lock size={16} /> Lock
           </button>
         </div>
       </header>
 
       <main className="dvc-main">
-        {tab === 'modules' ? (
-          <>
+        <>
             <div className="dvc-page-head">
               <div>
                 <h1>Module Management</h1>
@@ -428,59 +444,9 @@ function Console({ initial, info, onExit, onLock, onSaved }) {
               </div>
             </section>
           </>
-        ) : (
-          <>
-            <div className="dvc-page-head">
-              <div>
-                <h1>System &amp; Security</h1>
-                <p>Developer session, server details and where the access keys live.</p>
-              </div>
-            </div>
-            <div className="dvc-sys-grid">
-              <section className="dvc-card dvc-sys">
-                <Timer size={22} />
-                <h2>Developer session</h2>
-                <p>Locks automatically after 15 minutes without activity, and always within 4 hours.</p>
-                <button type="button" className="dvc-btn dvc-btn-primary" onClick={() => onLock()}>
-                  <LogOut size={16} /> Lock now
-                </button>
-              </section>
-              <section className="dvc-card dvc-sys">
-                <ServerCog size={22} />
-                <h2>Server</h2>
-                <dl>
-                  <dt>Data storage</dt>
-                  <dd>{info.storage || '—'}</dd>
-                  <dt>Runtime</dt>
-                  <dd>{info.php || '—'}</dd>
-                </dl>
-              </section>
-              <section className="dvc-card dvc-sys">
-                <KeyRound size={22} />
-                <h2>Access keys</h2>
-                <p>
-                  Developer passcode: <code>DEV_ACCESS_KEY</code>, set in <code>api/config.php</code> on GoDaddy or in the Environment Variables on Vercel. Changing it signs out every developer
-                  session. Leave it empty to turn Developer Mode off completely.
-                </p>
-              </section>
-              <section className="dvc-card dvc-sys">
-                <ExternalLink size={22} />
-                <h2>Quick links</h2>
-                <div className="dvc-links">
-                  <a href="/" target="_blank" rel="noopener noreferrer">
-                    Open website <ExternalLink size={14} />
-                  </a>
-                  <button type="button" onClick={onExit}>
-                    Back to owner admin <ArrowLeft size={14} />
-                  </button>
-                </div>
-              </section>
-            </div>
-          </>
-        )}
       </main>
 
-      {dirty && tab === 'modules' && (
+      {dirty && (
         <div className="dvc-unsaved">
           <span>You have unsaved module changes</span>
           <button type="button" className="dvc-btn dvc-btn-primary" onClick={save} disabled={busy}>

@@ -21,6 +21,7 @@ import {
 import { SectionCard, FieldGrid, TextField, TextArea, SelectField, ImageField, ListEditor, SwitchField, LinesField } from './fields';
 import { newId, slugify } from '../../content/defaultContent';
 import { cms, downloadApplicationCv } from '../../content/cmsApi';
+import { confirmDialog } from './ConfirmDialog';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -238,8 +239,15 @@ export function BlogSection({ draft, update, notify, onUploaded }) {
                     className="adm-icon-btn adm-danger"
                     aria-label="Delete article"
                     title="Delete article"
-                    onClick={() => {
-                      if (window.confirm(`Delete "${p.title || 'Untitled article'}"? You can still discard this before saving.`)) {
+                    onClick={async () => {
+                      const ok = await confirmDialog({
+                        title: `Delete "${p.title || 'Untitled article'}"?`,
+                        message: 'You can still discard this change before saving.',
+                        confirmLabel: 'Delete',
+                        cancelLabel: 'Cancel',
+                        tone: 'danger',
+                      });
+                      if (ok) {
                         setPosts(posts.filter((x) => x.id !== p.id));
                       }
                     }}
@@ -398,7 +406,14 @@ export function ApplicationsSection({ notify, onCountChange }) {
   };
 
   const remove = async (app) => {
-    if (!window.confirm(`Permanently delete ${app.name}'s application and CV? This cannot be undone.`)) return;
+    const ok = await confirmDialog({
+      title: `Delete ${app.name}'s application?`,
+      message: 'This will permanently delete the application and CV. This cannot be undone.',
+      confirmLabel: 'Delete permanently',
+      cancelLabel: 'Cancel',
+      tone: 'danger',
+    });
+    if (!ok) return;
     setBusyId(app.id);
     try {
       await cms.deleteApplication(app.id);

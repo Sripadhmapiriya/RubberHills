@@ -61,6 +61,19 @@ export const MODULE_MAP = Object.fromEntries(MODULES.map((m) => [m.id, m]));
 export const TOP_MODULES = MODULES.filter((m) => !m.parent);
 export const childrenOf = (id) => MODULES.filter((m) => m.parent === id);
 
+/** Shared navigation items used by both the top Navbar and Footer Quick Links. */
+export const SITE_NAV_LINKS = [
+  { name: 'Home', path: '/', module: 'home' },
+  { name: 'About', path: '/about', module: 'about' },
+  { name: 'Campus', path: '/campus', module: 'campus' },
+  { name: 'Activities', path: '/learning', module: 'learning' },
+  { name: 'Classes', path: '/classes', module: 'classes' },
+  { name: 'Plans & Events', path: '/time-table', module: 'timetable' },
+  { name: 'Blog', path: '/blog', module: 'blog' },
+  { name: 'Careers', path: '/careers', module: 'careers' },
+  { name: 'Contact', path: '/contact', module: 'contact' },
+];
+
 export const DEFAULT_MAINTENANCE = {
   enabled: false,
   title: 'We’ll be back soon!',

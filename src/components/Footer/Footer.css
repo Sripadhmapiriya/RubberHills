@@ -200,6 +200,21 @@
   gap: 11px;
 }
 
+/* When more than 6 links are active (e.g. Blog / Careers), use a balanced 2-column grid */
+.footer-nav-list.is-dense {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .footer-nav-list.is-dense {
+    grid-template-columns: 1fr;
+    row-gap: 6px;
+  }
+}
+
 .footer-nav-list li a {
   display: inline-flex;
   align-items: center;

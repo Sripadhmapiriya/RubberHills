@@ -10,6 +10,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { useSchoolInfo, useSiteImage, useModules, safeHref } from '../../content/SiteContentContext';
+import { SITE_NAV_LINKS } from '../../content/modules';
 import './Footer.css';
 
 // Crisp inline SVGs for social media icons
@@ -33,6 +34,10 @@ export default function Footer() {
   const on = useModules(); // developer module switches
   const PAGE_MODULES = { '/': 'home', '/about': 'about', '/campus': 'campus', '/learning': 'learning', '/classes': 'classes', '/time-table': 'timetable', '/contact': 'contact', '/privacy': 'privacy', '/blog': 'blog', '/careers': 'careers' };
   const show = (path) => on(PAGE_MODULES[path] || 'home');
+  const quickLinks = [
+    ...SITE_NAV_LINKS,
+    { name: 'Privacy Policy', path: '/privacy', module: 'privacy' },
+  ].filter((l) => on(l.module));
   const currentYear = new Date().getFullYear();
 
   return (
@@ -90,83 +95,20 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links (7 Core Pages + Privacy) */}
+          {/* Column 2: Quick Links (Synced with Navbar + Privacy Policy) */}
           <div className="footer-col footer-col-links footer-col-quicklinks">
             <h3 className="footer-col-header">
               <Leaf size={18} className="col-header-icon" />
               <span>Quick Links</span>
             </h3>
-            <ul className="footer-nav-list">
-              {show('/') && (
-              <li>
-                <Link to="/">
-                  <span className="link-chevron">&gt;</span> Home
-                </Link>
-              </li>
-              )}
-              {show('/about') && (
-              <li>
-                <Link to="/about">
-                  <span className="link-chevron">&gt;</span> About
-                </Link>
-              </li>
-              )}
-              {show('/campus') && (
-              <li>
-                <Link to="/campus">
-                  <span className="link-chevron">&gt;</span> Campus
-                </Link>
-              </li>
-              )}
-              {show('/learning') && (
-              <li>
-                <Link to="/learning">
-                  <span className="link-chevron">&gt;</span> Learning
-                </Link>
-              </li>
-              )}
-              {show('/classes') && (
-              <li>
-                <Link to="/classes">
-                  <span className="link-chevron">&gt;</span> Classes
-                </Link>
-              </li>
-              )}
-              {show('/time-table') && (
-              <li>
-                <Link to="/time-table">
-                  <span className="link-chevron">&gt;</span> Time Table
-                </Link>
-              </li>
-              )}
-              {show('/contact') && (
-              <li>
-                <Link to="/contact">
-                  <span className="link-chevron">&gt;</span> Contact
-                </Link>
-              </li>
-              )}
-              {show('/blog') && (
-              <li>
-                <Link to="/blog">
-                  <span className="link-chevron">&gt;</span> Blog
-                </Link>
-              </li>
-              )}
-              {show('/careers') && (
-              <li>
-                <Link to="/careers">
-                  <span className="link-chevron">&gt;</span> Careers
-                </Link>
-              </li>
-              )}
-              {show('/privacy') && (
-              <li>
-                <Link to="/privacy">
-                  <span className="link-chevron">&gt;</span> Privacy Policy
-                </Link>
-              </li>
-              )}
+            <ul className={`footer-nav-list ${quickLinks.length > 6 ? 'is-dense' : ''}`}>
+              {quickLinks.map((item) => (
+                <li key={item.path}>
+                  <Link to={item.path}>
+                    <span className="link-chevron">&gt;</span> {item.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

@@ -2,13 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
-import { useSiteImage, useModules, useSiteSettings } from '../../content/SiteContentContext';
+import { useSiteImage, useModules } from '../../content/SiteContentContext';
+import { SITE_NAV_LINKS } from '../../content/modules';
 import './Navbar.css';
 
 export default function Navbar() {
   const logo = useSiteImage('site.logo');
   const on = useModules(); // developer module switches
-  const { modules } = useSiteSettings();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
@@ -61,21 +61,9 @@ export default function Navbar() {
     [location.pathname, navigate]
   );
 
-  // Exactly 7 core navigation items in requested order:
-  // 1. Home, 2. About, 3. Campus, 4. Learning, 5. Classes, 6. Time Table, 7. Contact
-  // Pages switched off in the Developer Console are left out of the menu.
-  // Blog & Careers appear only when "Show in top menu" is also on.
-  const navLinks = [
-    { name: 'Home', path: '/', module: 'home' },
-    { name: 'About', path: '/about', module: 'about' },
-    { name: 'Campus', path: '/campus', module: 'campus' },
-    { name: 'Activities', path: '/learning', module: 'learning' },
-    { name: 'Classes', path: '/classes', module: 'classes' },
-    { name: 'Plans & Events', path: '/time-table', module: 'timetable' },
-    { name: 'Blog', path: '/blog', module: 'blog', menuOnly: true },
-    { name: 'Careers', path: '/careers', module: 'careers', menuOnly: true },
-    { name: 'Contact', path: '/contact', module: 'contact' },
-  ].filter((l) => on(l.module) && (!l.menuOnly || modules[l.module]?.menu));
+  // Shared navigation items stay in sync with Footer Quick Links.
+  // Any page enabled in Module Management appears in both Navbar and Quick Links.
+  const navLinks = SITE_NAV_LINKS.filter((l) => on(l.module));
   const coreLinkCount = 7 - ['about', 'campus', 'learning', 'classes', 'timetable', 'contact'].filter((m) => !on(m)).length;
 
   return (

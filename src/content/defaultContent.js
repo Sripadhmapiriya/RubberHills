@@ -184,6 +184,11 @@ export const DEFAULT_CONTENT = {
       { title: 'Puzzles', description: 'Focus, problem-solving and completing tasks.' },
       { title: 'Events and Celebrations', description: 'Special days and celebrations throughout the year.' },
     ],
+    // "Activities in Action" photo gallery – hidden on the website until a photo is added.
+    // Photo: { src, alt, objectPosition, caption, area } – area is the index of an activity card ('' = none)
+    galleryTitle: 'Activities in Action',
+    gallerySubtitle: 'A peek into everyday learning at Rubber Hills – painting, building, reading and playing together.',
+    gallery: [],
   },
 
   timetable: {
@@ -202,6 +207,11 @@ export const DEFAULT_CONTENT = {
       { title: 'Music & Movement', description: 'Action songs, rhythm games & dancing' },
       { title: 'Fun Sports & Games', description: 'Outdoor team play & coordination' },
     ],
+    // "Celebrations & Events" albums – an album is shown only once it has photos.
+    // Album: { id, title, date (YYYY-MM-DD), description, photos: [{ src, alt, objectPosition, caption }] }
+    eventsTitle: 'Celebrations & Events',
+    eventsSubtitle: 'Photos from the festivals, sports days and special moments we share through the school year.',
+    albums: [],
   },
 };
 

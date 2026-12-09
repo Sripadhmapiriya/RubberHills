@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin – adding photos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#064B25}a:hover{color:#073D20}
+</style>
+</helmet>
+<div style="width: 1440px; height: 960px; box-sizing: border-box; background: #FBF8EA; font-family: Nunito, sans-serif; color: #1E3A2B; display: flex; overflow: hidden">
+
+  <nav aria-label="Admin sections" style="width: 260px; flex-shrink: 0; background: #064B25; color: #FFFFFF; padding: 28px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+    <span style="font-family: Outfit, sans-serif; font-size: 20px; font-weight: 800; padding: 0 12px 20px">Rubber Hills <span style="color: #FFD21C">Admin</span></span>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">School &amp; Contact</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Photos</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Home</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">About &amp; Founders</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Campus</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Classes &amp; Teachers</a>
+    <a href="#" style="background: #FFD21C; color: #1E3A2B; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 800">Activities</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Plans &amp; Events</a>
+    <a href="#" style="color: #DFF0C9; text-decoration: none; padding: 11px 12px; border-radius: 12px; font-size: 15px; font-weight: 700">Password</a>
+  </nav>
+
+  <main style="flex: 1; padding: 36px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: Outfit, sans-serif; font-size: 32px; font-weight: 800; color: #064B25">Activities</h1>
+        <span style="font-size: 15px; color: #5A7062">Activity cards · <b style="color: #064B25">Photo gallery (new)</b></span>
+      </div>
+      <button type="button" style="border: 0; border-radius: 999px; padding: 13px 26px; background: #FFD21C; color: #1E3A2B; font-family: Outfit, sans-serif; font-size: 16px; font-weight: 800">Save changes</button>
+    </div>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3ECD6; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #064B25">Activity photos</h2>
+        <p style="margin: 0; font-size: 15px; color: #5A7062">The “Activities in Action” gallery appears on the website as soon as one photo is added. Remove every photo to hide it again.</p>
+      </div>
+
+      <div style="border: 2px dashed #76B82A; background: #F4FAEC; border-radius: 18px; padding: 22px; display: flex; align-items: center; justify-content: center; gap: 16px">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#76B82A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"></path><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path></svg>
+        <span style="font-size: 16px; font-weight: 700; color: #064B25">Drop photos here, or</span>
+        <button type="button" style="border: 2px solid #064B25; background: #FFFFFF; border-radius: 999px; padding: 9px 20px; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700; color: #064B25">Choose photos</button>
+        <span style="font-size: 14px; color: #5A7062">Several at once · JPG, PNG, WEBP · big photos are resized automatically</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 18px; border: 1px solid #E3ECD6; border-radius: 16px; padding: 12px">
+          <img src="/_blob/8827150561c10f59bfbf41ceeb0769a3" alt="" style="width: 120px; height: 80px; object-fit: cover; border-radius: 12px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><label for="cap1" style="font-size: 13px; font-weight: 700; color: #5A7062">Caption (optional)</label><input id="cap1" value="Colour play – Lower KG" style="border: 2px solid #E3ECD6; background: #FFFDF5; border-radius: 12px; padding: 9px 12px; font-family: Nunito, sans-serif; font-size: 15px"></div>
+          <div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><label for="area1" style="font-size: 13px; font-weight: 700; color: #5A7062">Activity area (optional)</label><select id="area1" style="border: 2px solid #E3ECD6; background: #FFFDF5; border-radius: 12px; padding: 9px 12px; font-family: Nunito, sans-serif; font-size: 15px"><option>Art</option></select></div>
+          <span style="background: #FFF7D1; color: #92400E; border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800">BIG PHOTO</span>
+          <div style="display: flex; gap: 6px"><button type="button" aria-label="Move up" style="width: 44px; height: 44px; border: 1px solid #E3ECD6; background: #FFFFFF; border-radius: 12px; color: #064B25">↑</button><button type="button" aria-label="Move down" style="width: 44px; height: 44px; border: 1px solid #E3ECD6; background: #FFFFFF; border-radius: 12px; color: #064B25">↓</button><button type="button" aria-label="Remove photo" style="width: 44px; height: 44px; border: 1px solid #F3C9C9; background: #FFF5F5; border-radius: 12px; color: #C62828">✕</button></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 18px; border: 1px solid #E3ECD6; border-radius: 16px; padding: 12px">
+          <img src="/_blob/a488bcec20e27a9a8d9d7d9a353dd649" alt="" style="width: 120px; height: 80px; object-fit: cover; border-radius: 12px">
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><label for="cap2" style="font-size: 13px; font-weight: 700; color: #5A7062">Caption (optional)</label><input id="cap2" value="" placeholder="e.g. Story time in the library" style="border: 2px solid #E3ECD6; background: #FFFDF5; border-radius: 12px; padding: 9px 12px; font-family: Nunito, sans-serif; font-size: 15px"></div>
+          <div style="width: 220px; display: flex; flex-direction: column; gap: 4px"><label for="area2" style="font-size: 13px; font-weight: 700; color: #5A7062">Activity area (optional)</label><select id="area2" style="border: 2px solid #E3ECD6; background: #FFFDF5; border-radius: 12px; padding: 9px 12px; font-family: Nunito, sans-serif; font-size: 15px"><option>Library</option></select></div>
+          <span style="width: 86px"></span>
+          <div style="display: flex; gap: 6px"><button type="button" aria-label="Move up" style="width: 44px; height: 44px; border: 1px solid #E3ECD6; background: #FFFFFF; border-radius: 12px; color: #064B25">↑</button><button type="button" aria-label="Move down" style="width: 44px; height: 44px; border: 1px solid #E3ECD6; background: #FFFFFF; border-radius: 12px; color: #064B25">↓</button><button type="button" aria-label="Remove photo" style="width: 44px; height: 44px; border: 1px solid #F3C9C9; background: #FFF5F5; border-radius: 12px; color: #C62828">✕</button></div>
+        </div>
+        <span style="font-size: 14px; color: #5A7062; padding-left: 4px">+ 22 more photos · the first photo is shown big on the website</span>
+      </div>
+    </section>
+
+    <section style="background: #FFFFFF; border: 1px solid #E3ECD6; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 20px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-family: Outfit, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #B45309">AND IN PLANS &amp; EVENTS</span>
+          <h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 22px; font-weight: 800; color: #064B25">Event albums</h2>
+          <p style="margin: 0; font-size: 15px; color: #5A7062">One album per event: name, date, a short line and its photos. Albums without photos stay hidden.</p>
+        </div>
+        <button type="button" style="flex-shrink: 0; border: 0; border-radius: 999px; padding: 11px 22px; background: #064B25; color: #FFFFFF; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">+ New album</button>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+        <div style="display: flex; align-items: center; gap: 14px; border: 1px solid #E3ECD6; border-radius: 16px; padding: 12px"><img src="/_blob/1ff6a20bce21112f2c3295c107f593b2" alt="" style="width: 72px; height: 56px; object-fit: cover; border-radius: 10px"><div style="display: flex; flex-direction: column"><span style="font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; color: #064B25">Children’s Day</span><span style="font-size: 13px; color: #5A7062">14 Nov 2026 · 18 photos</span></div></div>
+        <div style="display: flex; align-items: center; gap: 14px; border: 1px solid #E3ECD6; border-radius: 16px; padding: 12px"><img src="/_blob/1e498b77c82a080228a7699b782034be" alt="" style="width: 72px; height: 56px; object-fit: cover; border-radius: 10px"><div style="display: flex; flex-direction: column"><span style="font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; color: #064B25">Sports Day</span><span style="font-size: 13px; color: #5A7062">28 Nov 2026 · 24 photos</span></div></div>
+        <div style="display: flex; align-items: center; gap: 14px; border: 1px dashed #E2A48A; border-radius: 16px; padding: 12px"><span style="width: 72px; height: 56px; border-radius: 10px; background: #F3EFDD; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #5A7062">No photos</span><div style="display: flex; flex-direction: column"><span style="font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; color: #064B25">Annual Day</span><span style="font-size: 13px; color: #B23A0B">Hidden until photos are added</span></div></div>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

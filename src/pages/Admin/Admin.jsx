@@ -526,7 +526,11 @@ function Dashboard({ username, onLogout, notify, toastView }) {
     window.scrollTo({ top: 0 });
   };
 
-  const update = useCallback((key, value) => setDraft((d) => ({ ...d, [key]: value })), []);
+  // value may be a function of the current section, for changes that finish later (photo uploads)
+  const update = useCallback(
+    (key, value) => setDraft((d) => ({ ...d, [key]: typeof value === 'function' ? value(d[key]) : value })),
+    []
+  );
   const onUploaded = useCallback((url) => sessionUploads.current.add(url), []);
 
   const validate = () => {
@@ -539,6 +543,7 @@ function Dashboard({ username, onLogout, notify, toastView }) {
       if (!p.role.trim()) problems.push(`Teacher ${i + 1} needs a position (Classes & Teachers).`);
     });
     draft.campus.slides.forEach((s, i) => !s.src && problems.push(`Carousel photo ${i + 1} has no image (Campus).`));
+    (draft.timetable.albums || []).forEach((a, i) => !a.title?.trim() && problems.push(`Event album ${i + 1} needs a name (Plans & Events).`));
     const slugs = new Set();
     (draft.blog.posts || []).forEach((p, i) => {
       const name = p.title?.trim() ? `"${p.title.trim()}"` : `Article ${i + 1}`;

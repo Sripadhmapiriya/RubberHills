@@ -29,6 +29,7 @@ export const MODULES = [
   { id: 'learning', label: 'Activities page', icon: 'Palette', description: 'Learning approach and the nine activity areas', website: true, admin: true },
   { id: 'learning.approach', parent: 'learning', label: 'Learning approach', description: 'Explore · Create · Discover principles', website: true, admin: null },
   { id: 'learning.categories', parent: 'learning', label: 'Activity areas', description: 'Nine activity cards', website: true, admin: true },
+  { id: 'learning.gallery', parent: 'learning', label: 'Activities photo gallery', description: '“Activities in Action” photos (shown once photos are added)', website: true, admin: true },
   { id: 'learning.closing', parent: 'learning', label: 'Closing call-to-action', description: 'Green panel linking to Classes', website: true, admin: null },
 
   { id: 'classes', label: 'Classes page', icon: 'GraduationCap', description: 'Creche, kindergarten classes, teachers and journey', website: true, admin: true },
@@ -41,6 +42,7 @@ export const MODULES = [
   { id: 'timetable.timeline', parent: 'timetable', label: 'Daily timeline', description: 'Six daily moments', website: true, admin: true },
   { id: 'timetable.car', parent: 'timetable.timeline', label: 'Toy car animation', description: 'Little red car driving through the moments', website: true, admin: null },
   { id: 'timetable.wednesday', parent: 'timetable', label: 'Wednesday special', description: 'No Book Day section', website: true, admin: true },
+  { id: 'timetable.albums', parent: 'timetable', label: 'Event albums', description: '“Celebrations & Events” photo albums (shown once an album has photos)', website: true, admin: true },
   { id: 'timetable.closing', parent: 'timetable', label: 'Closing call-to-action', description: 'Every Day is a New Adventure panel', website: true, admin: null },
 
   { id: 'contact', label: 'Contact page', icon: 'Phone', description: 'Admission enquiry form', website: true, admin: null },

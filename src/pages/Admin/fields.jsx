@@ -251,6 +251,101 @@ export function ImageField({
 }
 
 /* ------------------------------------------------------------------ */
+/* Several photos at once (drag & drop or pick)                        */
+/* ------------------------------------------------------------------ */
+
+const IMAGE_TYPES = /^image\/(jpeg|png|webp|gif)$/;
+
+/**
+ * Uploads the chosen photos one after another and hands back their addresses
+ * with onAdd(urls) once they are all done.
+ */
+export function MultiPhotoUpload({ onAdd, notify, onUploaded, remaining = 60 }) {
+  const inputRef = useRef(null);
+  const [progress, setProgress] = useState(null); // { done, total }
+  const [dragging, setDragging] = useState(false);
+  const full = remaining <= 0;
+
+  const uploadAll = async (fileList) => {
+    const all = [...(fileList || [])];
+    const files = all.filter((f) => IMAGE_TYPES.test(f.type) && f.size <= 10 * 1024 * 1024);
+    if (files.length < all.length) notify?.('error', 'Some files were skipped: only JPG, PNG, WEBP or GIF photos up to 10 MB can be added.');
+    if (!files.length) return;
+    if (files.length > remaining) notify?.('error', `Only ${remaining} more photo${remaining === 1 ? '' : 's'} can be added here.`);
+    const queue = files.slice(0, remaining);
+
+    const urls = [];
+    setProgress({ done: 0, total: queue.length });
+    for (const [i, file] of queue.entries()) {
+      try {
+        const res = await cms.upload(file, 'image');
+        onUploaded?.(res.url);
+        urls.push(res.url);
+      } catch (err) {
+        notify?.('error', `${file.name}: ${err.message}`);
+        if (err.status === 401) break;
+      }
+      setProgress({ done: i + 1, total: queue.length });
+    }
+    setProgress(null);
+    if (urls.length) {
+      onAdd(urls);
+      notify?.('success', `${urls.length} photo${urls.length === 1 ? '' : 's'} added. Remember to save your changes.`);
+    }
+  };
+
+  const busy = progress !== null;
+  return (
+    <div
+      className={`adm-dropzone ${dragging ? 'is-dragging' : ''} ${busy ? 'is-busy' : ''}`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!busy && !full) setDragging(true);
+      }}
+      onDragLeave={() => setDragging(false)}
+      onDrop={(e) => {
+        e.preventDefault();
+        setDragging(false);
+        if (!busy && !full) uploadAll(e.dataTransfer.files);
+      }}
+    >
+      {busy ? (
+        <>
+          <Loader2 size={24} className="adm-spin" />
+          <span className="adm-dropzone-text">
+            Uploading photo {Math.min(progress.done + 1, progress.total)} of {progress.total}…
+          </span>
+        </>
+      ) : full ? (
+        <span className="adm-dropzone-text">This list is full. Remove a photo to add another.</span>
+      ) : (
+        <>
+          <Upload size={24} />
+          <span className="adm-dropzone-text">Drop photos here, or</span>
+          <button type="button" className="adm-btn adm-btn-soft" onClick={() => inputRef.current?.click()}>
+            Choose photos
+          </button>
+          <span className="adm-hint">Several at once · JPG, PNG, WEBP · big photos are resized automatically</span>
+        </>
+      )}
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/gif"
+        multiple
+        hidden
+        onChange={(e) => {
+          const files = e.target.files;
+          uploadAll(files).finally(() => {
+            e.target.value = '';
+          });
+        }}
+      />
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Repeatable list (founders, teachers, slides …)                      */
 /* ------------------------------------------------------------------ */
 

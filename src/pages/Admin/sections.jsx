@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { FileDown, Upload, Trash2, Loader2, ExternalLink, KeyRound, Eye, EyeOff, RotateCcw } from 'lucide-react';
-import { SectionCard, FieldGrid, TextField, TextArea, SelectField, ImageField, ListEditor } from './fields';
-import { DEFAULT_CONTENT, IMAGE_SLOTS } from '../../content/defaultContent';
+import { SectionCard, FieldGrid, TextField, TextArea, SelectField, ImageField, ListEditor, MultiPhotoUpload } from './fields';
+import { DEFAULT_CONTENT, IMAGE_SLOTS, newId } from '../../content/defaultContent';
 import { cms, setToken } from '../../content/cmsApi';
 import { useModules } from '../../content/SiteContentContext';
 import { confirmDialog } from './ConfirmDialog';
@@ -484,41 +484,162 @@ export function ClassesSection({ draft, update, notify, onUploaded }) {
 }
 
 /* ================================================================== */
-/* Activities (learning)                                               */
+/* Photo lists (Activities gallery, event albums)                      */
 /* ================================================================== */
-export function LearningSection({ draft, update }) {
-  const on = useModules();
-  if (!on('learning.categories', 'admin')) {
-    return <SectionCard title="Activity areas" description="There is nothing to edit on this page right now." />;
-  }
-  const l = draft.learning;
+const MAX_PHOTOS = 60;
+
+/**
+ * Upload several photos at once, then caption / tag / reorder / remove them.
+ * onAppend(newPhotos) must add to the *current* list (uploads finish later).
+ */
+function PhotoList({ photos, onChange, onAppend, notify, onUploaded, areaOptions, emptyText }) {
+  const blank = (src) => ({ src, alt: '', objectPosition: '', caption: '', ...(areaOptions ? { area: '' } : {}) });
   return (
-    <SectionCard title="Activity areas" description="The nine activity cards on the Activities page. Each card keeps its own illustration.">
+    <div className="adm-photo-list">
+      <MultiPhotoUpload
+        remaining={MAX_PHOTOS - photos.length}
+        notify={notify}
+        onUploaded={onUploaded}
+        onAdd={(urls) => onAppend(urls.map(blank))}
+      />
       <ListEditor
-        fixed
-        items={l.categories}
-        onChange={(v) => update('learning', { ...l, categories: v })}
-        itemTitle={(it, i) => it.title || `Area ${i + 1}`}
-        renderItem={(it, set) => (
-          <>
-            <TextField label="Title" value={it.title} onChange={(v) => set({ ...it, title: v })} maxLength={40} />
-            <TextArea label="Description" value={it.description} onChange={(v) => set({ ...it, description: v })} rows={2} maxLength={200} />
-          </>
+        items={photos}
+        onChange={onChange}
+        hideAdd
+        emptyText={emptyText}
+        itemTitle={(p, i) => p.caption || `Photo ${i + 1}${i === 0 ? ' (shown first)' : ''}`}
+        renderItem={(p, set) => (
+          <div className="adm-slide">
+            <ImageField
+              compact
+              value={{ src: p.src, alt: p.alt, objectPosition: p.objectPosition }}
+              onChange={(v) => set({ ...p, src: v.src, alt: v.alt, objectPosition: v.objectPosition })}
+              notify={notify}
+              onUploaded={onUploaded}
+            />
+            <div className="adm-slide-fields">
+              <TextField label="Caption (optional)" value={p.caption || ''} onChange={(v) => set({ ...p, caption: v })} maxLength={80} placeholder="e.g. Colour play – Lower KG" />
+              {areaOptions && (
+                <SelectField label="Activity area (optional)" value={String(p.area ?? '')} options={areaOptions} onChange={(v) => set({ ...p, area: v })} hint="Adds a coloured tag and a filter button on the website." />
+              )}
+            </div>
+          </div>
         )}
       />
-    </SectionCard>
+    </div>
+  );
+}
+
+/* ================================================================== */
+/* Activities (learning)                                               */
+/* ================================================================== */
+export function LearningSection({ draft, update, notify, onUploaded }) {
+  const on = useModules();
+  const l = draft.learning;
+  const showCards = on('learning.categories', 'admin');
+  const showGallery = on('learning.gallery', 'admin');
+  if (!showCards && !showGallery) {
+    return <SectionCard title="Activity areas" description="There is nothing to edit on this page right now." />;
+  }
+  const areaOptions = [{ value: '', label: 'None' }, ...l.categories.map((c, i) => ({ value: String(i), label: c.title || `Area ${i + 1}` }))];
+  return (
+    <>
+      {showGallery && (
+        <SectionCard
+          title="Activities photo gallery"
+          description={`The “${l.galleryTitle || 'Activities in Action'}” photos on the Activities page. The section appears on the website as soon as one photo is added, and hides again when every photo is removed. The first photo is shown big.`}
+        >
+          <FieldGrid>
+            <TextField label="Heading" value={l.galleryTitle} onChange={(v) => update('learning', { ...l, galleryTitle: v })} maxLength={40} />
+            <TextField label="Sentence under the heading" value={l.gallerySubtitle} onChange={(v) => update('learning', { ...l, gallerySubtitle: v })} maxLength={160} />
+          </FieldGrid>
+          <PhotoList
+            photos={l.gallery}
+            onChange={(v) => update('learning', { ...l, gallery: v })}
+            onAppend={(added) => update('learning', (cur) => ({ ...cur, gallery: [...cur.gallery, ...added] }))}
+            notify={notify}
+            onUploaded={onUploaded}
+            areaOptions={areaOptions}
+            emptyText="No photos yet, so the gallery is hidden on the website."
+          />
+        </SectionCard>
+      )}
+
+      {showCards && (
+        <SectionCard title="Activity areas" description="The nine activity cards on the Activities page. Each card keeps its own illustration.">
+          <ListEditor
+            fixed
+            items={l.categories}
+            onChange={(v) => update('learning', { ...l, categories: v })}
+            itemTitle={(it, i) => it.title || `Area ${i + 1}`}
+            renderItem={(it, set) => (
+              <>
+                <TextField label="Title" value={it.title} onChange={(v) => set({ ...it, title: v })} maxLength={40} />
+                <TextArea label="Description" value={it.description} onChange={(v) => set({ ...it, description: v })} rows={2} maxLength={200} />
+              </>
+            )}
+          />
+        </SectionCard>
+      )}
+    </>
   );
 }
 
 /* ================================================================== */
 /* Plans & Events (timetable)                                          */
 /* ================================================================== */
-export function TimetableSection({ draft, update }) {
+export function TimetableSection({ draft, update, notify, onUploaded }) {
   const on = useModules();
   const t = draft.timetable;
   const f = field(t, (v) => update('timetable', v));
+  // Uploads finish later, so new photos are added to the album as it is *then* (found by id)
+  const appendToAlbum = (album, index) => (added) =>
+    update('timetable', (cur) => ({
+      ...cur,
+      albums: cur.albums.map((a, i) => ((album.id ? a.id === album.id : i === index) ? { ...a, photos: [...(a.photos || []), ...added] } : a)),
+    }));
   return (
     <>
+      {on('timetable.albums', 'admin') && (
+      <SectionCard
+        title="Event albums"
+        description="The “Celebrations & Events” albums on the Plans & Events page, newest first. An album appears on the website once it has at least one photo; its first photo is the cover."
+      >
+        <FieldGrid>
+          <TextField label="Heading" value={t.eventsTitle} onChange={f('eventsTitle')} maxLength={40} />
+          <TextField label="Sentence under the heading" value={t.eventsSubtitle} onChange={f('eventsSubtitle')} maxLength={160} />
+        </FieldGrid>
+        <ListEditor
+          items={t.albums}
+          onChange={f('albums')}
+          addLabel="New album"
+          maxItems={60}
+          emptyText="No albums yet, so this section is hidden on the website."
+          newItem={() => ({ id: newId(), title: '', date: '', description: '', photos: [] })}
+          itemTitle={(a) => {
+            const n = (a.photos || []).length;
+            return `${a.title || 'New album'} · ${n ? `${n} photo${n === 1 ? '' : 's'}` : 'hidden until photos are added'}`;
+          }}
+          renderItem={(a, set, i) => (
+            <>
+              <FieldGrid>
+                <TextField label="Event name" value={a.title} onChange={(v) => set({ ...a, title: v })} maxLength={60} placeholder="e.g. Sports Day" required />
+                <TextField label="Date" type="date" value={a.date || ''} onChange={(v) => set({ ...a, date: v })} hint="Sets the order and the school-year tab." />
+              </FieldGrid>
+              <TextArea label="Short description (optional)" value={a.description || ''} onChange={(v) => set({ ...a, description: v })} rows={2} maxLength={160} />
+              <PhotoList
+                photos={a.photos || []}
+                onChange={(photos) => set({ ...a, photos })}
+                onAppend={appendToAlbum(a, i)}
+                notify={notify}
+                onUploaded={onUploaded}
+                emptyText="No photos in this album yet."
+              />
+            </>
+          )}
+        />
+      </SectionCard>
+      )}
       {on('timetable.timeline', 'admin') && (
       <SectionCard title="Daily timeline" description="The six moments the little toy car drives through, in order.">
         <ListEditor

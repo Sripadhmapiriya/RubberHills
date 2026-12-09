@@ -15,14 +15,16 @@ Nothing in the code needs to change for normal updates.
 | About & Founders | Hero sentence, Our Story paragraphs, photo badge, **founders (add / edit / remove / reorder, optional photo)**, the four value cards |
 | Campus | Hero sentence & captions, **photo carousel (add / remove / reorder photos)**, the four feature cards |
 | Classes & Teachers | **Teachers (name, position, description, badge, colour, optional photo)**, Creche details (age, timing, weekdays, group size), Nursery / LKG / UKG ages & descriptions |
-| Activities | Titles & descriptions of the nine activity cards |
-| Plans & Events | Time, title & description of the six daily moments, the Wednesday section |
+| Activities | Titles & descriptions of the nine activity cards, **"Activities in Action" photo gallery (add several photos at once, caption, activity-area tag, reorder)** |
+| Plans & Events | Time, title & description of the six daily moments, the Wednesday section, **"Celebrations & Events" albums (event name, date, short line, photos)** |
 | Password | Change the admin password (signs out other devices) |
 | Blog *(optional)* | Write articles from blocks (paragraph, heading, list, quote, image), cover photo, draft / published |
 | Careers *(optional)* | Job openings (open / closed), page text, "general applications" switch |
 | Applications *(optional)* | Applications sent from the Careers page: download CV, set status (New / Reviewed / Shortlisted / Not selected), delete |
 
 **Teachers:** the "Meet Our Teachers" section on the Classes page is hidden until at least one teacher is added, so there is never an empty space on the page.
+
+**Photo gallery & event albums:** the same rule applies. "Activities in Action" (Activities page) appears once one photo is added, and an event album (Plans & Events page) appears once it has a photo. The first photo is shown big / used as the album cover. Albums are shown newest first, with a school-year tab (June – May) when there is more than one year. Both can also be switched off in the Developer Console.
 
 ## Developer Mode – Developer Console (developers only)
 

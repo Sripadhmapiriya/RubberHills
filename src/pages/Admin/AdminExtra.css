@@ -315,3 +315,37 @@
     justify-content: flex-end;
   }
 }
+
+/* ---------- Several photos at once (Activities gallery, event albums) ---------- */
+.adm-photo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.adm-dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 14px;
+  padding: 22px;
+  border: 2px dashed var(--adm-lime);
+  border-radius: 18px;
+  background: #f4faec;
+  color: var(--adm-green);
+  text-align: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.adm-dropzone.is-dragging {
+  background: var(--adm-mint-2);
+  border-color: var(--adm-green);
+}
+.adm-dropzone.is-busy {
+  border-style: solid;
+}
+.adm-dropzone-text {
+  font-weight: 800;
+}
+.adm-dropzone .adm-hint {
+  flex-basis: 100%;
+}

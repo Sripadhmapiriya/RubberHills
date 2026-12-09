@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Activities page – photo gallery</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;family=Caveat:wght@700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#064B25}a:hover{color:#073D20}
+</style>
+</helmet>
+<div style="width: 1440px; height: 2040px; box-sizing: border-box; background: #FBF8EA; font-family: Nunito, sans-serif; color: #1E3A2B; display: flex; flex-direction: column; align-items: center; overflow: hidden">
+
+  <div style="align-self: stretch; display: flex; align-items: center; gap: 12px; padding: 18px 40px; background: #1E3A2B; color: #FFFFFF; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 600">
+    <span style="background: #FFD21C; color: #1E3A2B; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 800; letter-spacing: 0.06em">ACTIVITIES PAGE</span>
+    <span>/learning · new section sits between “Nine Pillars” and the green closing panel</span>
+  </div>
+
+  <div style="width: 1200px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; padding: 40px 0 0; opacity: 0.4">
+    <div style="background: #FBE3D6; border-radius: 28px; padding: 28px; text-align: center"><div style="font-family: Outfit, sans-serif; font-size: 24px; font-weight: 700; color: #064B25">Library</div><div style="font-size: 15px; color: #4B6354">Picture books, stories, thinking skills and developing a love of reading.</div></div>
+    <div style="background: #E3F2E1; border-radius: 28px; padding: 28px; text-align: center"><div style="font-family: Outfit, sans-serif; font-size: 24px; font-weight: 700; color: #064B25">Puzzles</div><div style="font-size: 15px; color: #4B6354">Focus, problem-solving and completing tasks.</div></div>
+    <div style="background: #FFF3C9; border-radius: 28px; padding: 28px; text-align: center"><div style="font-family: Outfit, sans-serif; font-size: 24px; font-weight: 700; color: #064B25">Events and Celebrations</div><div style="font-size: 15px; color: #4B6354">Special days and celebrations throughout the year.</div></div>
+  </div>
+
+  <section style="position: relative; width: 1280px; box-sizing: border-box; margin-top: 56px; padding: 72px 40px 64px; border: 3px dashed #76B82A; border-radius: 40px; display: flex; flex-direction: column; align-items: center; gap: 28px">
+    <span style="position: absolute; top: -17px; left: 40px; background: #76B82A; color: #FFFFFF; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; border-radius: 999px; padding: 6px 16px">NEW · SHOWN ONLY WHEN PHOTOS ARE ADDED</span>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+      <span style="display: inline-flex; align-items: center; gap: 8px; background: #EAF4DC; border: 1.5px solid #D5E4C4; color: #064B25; border-radius: 999px; padding: 7px 18px; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#76B82A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"></rect><circle cx="12" cy="13" r="3.5"></circle><path d="M8 6l1.5-2h5L16 6"></path></svg>
+        MOMENTS FROM OUR CLASSROOMS
+      </span>
+      <h2 style="margin: 0; font-family: Outfit, sans-serif; font-size: 52px; line-height: 1.1; font-weight: 800; color: #064B25">Activities <span style="position: relative; display: inline-block">in Action<svg viewBox="0 0 220 16" style="position: absolute; left: 0; bottom: -10px; width: 100%; height: 16px" aria-hidden="true"><path d="M4 11 C60 3 150 3 216 9" stroke="#FFD21C" stroke-width="6" fill="none" stroke-linecap="round"></path></svg></span></h2>
+      <p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #4B6354">A peek into everyday learning at Rubber Hills – painting, building, reading and playing together.</p>
+      <span style="font-family: Caveat, cursive; font-size: 26px; color: #76B82A">tap a photo to see it bigger!</span>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+      <button type="button" style="border: 0; border-radius: 999px; padding: 10px 20px; background: #064B25; color: #FFFFFF; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">All · 24</button>
+      <button type="button" style="border: 1.5px solid #D9CFF0; border-radius: 999px; padding: 10px 20px; background: #F1ECFA; color: #5B21B6; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">Art · 6</button>
+      <button type="button" style="border: 1.5px solid #CFE6C4; border-radius: 999px; padding: 10px 20px; background: #E9F5E3; color: #15803D; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">Craft · 4</button>
+      <button type="button" style="border: 1.5px solid #F6DFA0; border-radius: 999px; padding: 10px 20px; background: #FFF6DA; color: #064B25; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">Games · 7</button>
+      <button type="button" style="border: 1.5px solid #F4C7B3; border-radius: 999px; padding: 10px 20px; background: #FCEBE2; color: #B23A0B; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">Library · 3</button>
+      <button type="button" style="border: 1.5px solid #FDE68A; border-radius: 999px; padding: 10px 20px; background: #FFF7D1; color: #92400E; font-family: Outfit, sans-serif; font-size: 15px; font-weight: 700">Numeracy · 4</button>
+    </div>
+
+    <div style="width: 1120px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 230px 230px 230px; gap: 22px">
+      <figure style="grid-column: span 2; grid-row: span 2; position: relative; margin: 0; background: #FFFFFF; padding: 10px; border-radius: 28px; box-shadow: 0 18px 45px rgba(6,75,37,0.12); transform: rotate(-1deg)">
+        <img src="/_blob/8827150561c10f59bfbf41ceeb0769a3" alt="Children at a classroom activity table" style="width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block">
+        <figcaption style="position: absolute; left: 26px; bottom: 26px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+          <span style="background: #F1ECFA; color: #5B21B6; border-radius: 999px; padding: 5px 14px; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 800">ART</span>
+          <span style="background: #FFFFFF; color: #064B25; border-radius: 14px; padding: 8px 14px; font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; box-shadow: 0 4px 12px rgba(6,75,37,0.1)">Colour play – Lower KG</span>
+        </figcaption>
+      </figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08)"><img src="/_blob/a488bcec20e27a9a8d9d7d9a353dd649" alt="Child reading a picture book" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FCEBE2; color: #B23A0B; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">LIBRARY</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08); transform: rotate(1.2deg)"><img src="/_blob/4e960aeee7cb8615261fa878ae255602" alt="Smart board lesson" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FFF7D1; color: #92400E; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">NUMERACY</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08)"><img src="/_blob/250cfbfe51ded905c570c1d05008ae5e" alt="Learning wall activity" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #E9F5E3; color: #15803D; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">CRAFT</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08); transform: rotate(-1deg)"><img src="/_blob/086144bd66f652b18c062ac40817e1a0" alt="Child on a swing" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FFF6DA; color: #064B25; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">GAMES</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08)"><img src="/_blob/1ff6a20bce21112f2c3295c107f593b2" alt="Indoor play area" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FFF6DA; color: #064B25; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">GAMES</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08); transform: rotate(1deg)"><img src="/_blob/d2658a9a6e99fc14bcea585e05f26827" alt="Toddler on the creche swing" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FFF6DA; color: #064B25; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">GAMES</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08)"><img src="/_blob/1e498b77c82a080228a7699b782034be" alt="Outdoor play court" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #FFF6DA; color: #064B25; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">GAMES</span></figure>
+      <figure style="position: relative; margin: 0; background: #FFFFFF; padding: 8px; border-radius: 24px; box-shadow: 0 10px 28px rgba(6,75,37,0.08); transform: rotate(-1.2deg)"><img src="/_blob/8a853f45a183dc4c69c4935341b2935a" alt="Garden walk" style="width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block"><span style="position: absolute; left: 18px; bottom: 18px; background: #E9F5E3; color: #15803D; border-radius: 999px; padding: 4px 12px; font-family: Outfit, sans-serif; font-size: 12px; font-weight: 800">NATURE WALK</span></figure>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 8px">
+      <a href="#" style="display: inline-flex; align-items: center; gap: 12px; border: 2px solid #064B25; border-radius: 999px; padding: 13px 26px; color: #064B25; text-decoration: none; font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700">View all 24 photos
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+      </a>
+      <span style="font-size: 14px; color: #4B6354">Shows the first 9 photos · the rest open in the full-screen viewer</span>
+    </div>
+  </section>
+
+  <div style="width: 1200px; margin-top: 64px; background: #064B25; border-radius: 40px; padding: 56px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0.4">
+    <span style="background: rgba(255,255,255,0.12); color: #FFFFFF; border-radius: 999px; padding: 6px 16px; font-family: Outfit, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em">A LIFELONG FOUNDATION</span>
+    <div style="font-family: Outfit, sans-serif; font-size: 44px; font-weight: 800; color: #FFFFFF">Every little discovery matters.</div>
+    <div style="font-size: 17px; color: #DFF0C9">At Rubber Hills, every experience helps children build confidence, curiosity and a lifelong love of learning.</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2040}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -16,6 +16,7 @@ import DoodleUnderline from '../../components/Shared/DoodleUnderline';
 import DoodleRays from '../../components/Shared/DoodleRays';
 import FloatingLeaves from '../../components/Shared/FloatingLeaves';
 import TimelineCar from './TimelineCar';
+import EventAlbums from '../../components/Gallery/EventAlbums';
 import { useSection, useModules } from '../../content/SiteContentContext';
 import { ORIGINAL_IMAGES } from '../../config/images';
 import './TimeTable.css';
@@ -527,7 +528,20 @@ export default function TimeTable() {
       )}
 
       {/* ============================================================== */}
-      {/* 4. CLOSING SECTION (Every Day is a New Adventure)              */}
+      {/* 4. CELEBRATIONS & EVENTS (albums – only once an album has photos in /admin) */}
+      {/* ============================================================== */}
+      {on('timetable.albums') && (
+        <EventAlbums
+          id="celebrations-events"
+          pill="OUR SPECIAL DAYS"
+          title={timetable.eventsTitle}
+          subtitle={timetable.eventsSubtitle}
+          albums={timetable.albums}
+        />
+      )}
+
+      {/* ============================================================== */}
+      {/* 5. CLOSING SECTION (Every Day is a New Adventure)              */}
       {/* ============================================================== */}
       {on('timetable.closing') && (
       <section className="timetable-closing-section">

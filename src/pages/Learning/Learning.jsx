@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import PillBadge from '../../components/Shared/PillBadge';
@@ -6,6 +6,7 @@ import DoodleUnderline from '../../components/Shared/DoodleUnderline';
 import DoodleRays from '../../components/Shared/DoodleRays';
 import FloatingLeaves from '../../components/Shared/FloatingLeaves';
 import LearningHeroGallery from './LearningHeroGallery';
+import PhotoGallery from '../../components/Gallery/PhotoGallery';
 import { useSection, useModules } from '../../content/SiteContentContext';
 import './Learning.css';
 
@@ -351,12 +352,22 @@ const LEARNING_CATEGORIES = [
 export default function Learning() {
   const on = useModules(); // developer module switches
   // Card titles/descriptions are editable in /admin → Activities (illustrations stay fixed)
-  const { categories } = useSection('learning');
+  const { categories, gallery, galleryTitle, gallerySubtitle } = useSection('learning');
   const cards = LEARNING_CATEGORIES.map((cat, i) => ({
     ...cat,
     title: categories[i]?.title ?? cat.title,
     description: categories[i]?.description ?? cat.description,
   }));
+  // Photo tags use the activity cards' names and colours
+  const galleryAreas = useMemo(
+    () =>
+      LEARNING_CATEGORIES.map((cat, i) => ({
+        label: categories[i]?.title ?? cat.title,
+        color: cat.accentColor,
+        bg: cat.badgeBg,
+      })),
+    [categories]
+  );
 
   return (
     <div className="page-learning">
@@ -527,7 +538,21 @@ export default function Learning() {
       )}
 
       {/* ============================================================== */}
-      {/* 4. CLOSING SECTION (Forest Green Panel with Classes CTA)       */}
+      {/* 4. ACTIVITIES IN ACTION (photo gallery – only once photos are added in /admin) */}
+      {/* ============================================================== */}
+      {on('learning.gallery') && (
+        <PhotoGallery
+          id="activities-in-action"
+          pill="MOMENTS FROM OUR CLASSROOMS"
+          title={galleryTitle}
+          subtitle={gallerySubtitle}
+          photos={gallery}
+          areas={galleryAreas}
+        />
+      )}
+
+      {/* ============================================================== */}
+      {/* 5. CLOSING SECTION (Forest Green Panel with Classes CTA)       */}
       {/* ============================================================== */}
       {on('learning.closing') && (
       <section className="learning-closing-section">
